@@ -251,9 +251,13 @@ describe("mcp", () => {
     expect(init.body!.result!.instructions).toContain("get_time_context");
 
     const list = await mcp(tokens.access_token, "tools/list");
-    const tools = (list.body!.result!.tools as { name: string; annotations: Record<string, unknown> }[]).map(
-      (t) => [t.name, t.annotations.readOnlyHint],
-    );
+    const catalogue = list.body!.result!.tools as {
+      name: string;
+      title?: string;
+      annotations: Record<string, unknown>;
+    }[];
+    expect(catalogue.filter((t) => !t.title).map((t) => t.name)).toEqual([]);
+    const tools = catalogue.map((t) => [t.name, t.annotations.readOnlyHint]);
     expect(Object.fromEntries(tools)).toEqual({
       get_time_context: true,
       list_calendars: true,

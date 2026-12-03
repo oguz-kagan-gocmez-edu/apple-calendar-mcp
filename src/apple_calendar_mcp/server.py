@@ -140,17 +140,17 @@ def build_server(
     )
 
     # ---------------------------------------------------------------- reads
-    @mcp.tool(annotations=READ)
+    @mcp.tool(title="Get current date and time", annotations=READ)
     def get_time_context() -> TimeContext:
         """Current date, time and time zone of the user's Mac."""
         return service.time_context()
 
-    @mcp.tool(annotations=READ)
+    @mcp.tool(title="List calendars", annotations=READ)
     def list_calendars() -> list[Calendar]:
         """List calendars (id, title, account, whether events can be added)."""
         return _guard(service.list_calendars)
 
-    @mcp.tool(annotations=READ)
+    @mcp.tool(title="List events", annotations=READ)
     def list_events(
         start: Annotated[str, Field(description="Range start, e.g. '2026-11-02' or '2026-11-02T08:00'.")],
         end: Annotated[str, Field(description="Range end. A bare date is inclusive (whole day).")],
@@ -160,7 +160,7 @@ def build_server(
         """Events overlapping a time range (max 366 days), recurring events expanded, sorted by start."""
         return _guard(lambda: service.list_events(start, end, calendar_ids, limit))
 
-    @mcp.tool(annotations=READ)
+    @mcp.tool(title="Search events", annotations=READ)
     def search_events(
         query: Annotated[str, Field(description="Words that must all appear in title, location or notes.")],
         start: Annotated[str | None, Field(description="Default: 30 days ago.")] = None,
@@ -171,12 +171,12 @@ def build_server(
         """Find events by text (case-insensitive)."""
         return _guard(lambda: service.search_events(query, start, end, calendar_ids, limit))
 
-    @mcp.tool(annotations=READ)
+    @mcp.tool(title="Get event details", annotations=READ)
     def get_event(event_id: EventId) -> Event:
         """Full details of one event occurrence, including attendees and repeat rule."""
         return _guard(lambda: service.get_event(event_id))
 
-    @mcp.tool(annotations=READ)
+    @mcp.tool(title="Find free time", annotations=READ)
     def find_free_slots(
         start: Annotated[str, Field(description="Search from (past time is skipped).")],
         end: Annotated[str, Field(description="Search until. A bare date is inclusive.")],
@@ -208,7 +208,7 @@ def build_server(
             )
         )
 
-    @mcp.tool(annotations=READ)
+    @mcp.tool(title="Show agenda", annotations=READ)
     def agenda(
         day: Annotated[str | None, Field(description="First day, e.g. '2026-11-03'. Default: today.")] = None,
         days: Annotated[int, Field(ge=1, le=14, description="How many days to cover.")] = 1,
@@ -228,7 +228,7 @@ def build_server(
             )
         )
 
-    @mcp.tool(annotations=READ)
+    @mcp.tool(title="Find conflicts", annotations=READ)
     def find_conflicts(
         start: Annotated[str, Field(description="Range start, e.g. '2026-11-02'.")],
         end: Annotated[str, Field(description="Range end. A bare date is inclusive (whole day).")],
@@ -241,7 +241,7 @@ def build_server(
         """
         return _guard(lambda: service.find_conflicts(start, end, calendar_ids, limit))
 
-    @mcp.tool(annotations=READ)
+    @mcp.tool(title="Show calendar statistics", annotations=READ)
     def calendar_stats(
         start: Annotated[str, Field(description="Range start, e.g. '2026-11-01'.")],
         end: Annotated[str, Field(description="Range end. A bare date is inclusive (whole day).")],
@@ -258,7 +258,7 @@ def build_server(
             lambda: service.calendar_stats(start, end, calendar_ids, working_hours_start, working_hours_end)
         )
 
-    @mcp.tool(annotations=READ)
+    @mcp.tool(title="Find duplicate events", annotations=READ)
     def find_duplicates(
         start: Annotated[str, Field(description="Range start, e.g. '2026-11-01'.")],
         end: Annotated[str, Field(description="Range end. A bare date is inclusive (whole day).")],
@@ -273,7 +273,7 @@ def build_server(
         """
         return _guard(lambda: service.find_duplicates(start, end, calendar_ids, limit))
 
-    @mcp.tool(annotations=READ)
+    @mcp.tool(title="Export events as .ics", annotations=READ)
     def export_ics(
         start: Annotated[str, Field(description="Range start, e.g. '2026-11-01'.")],
         end: Annotated[str, Field(description="Range end. A bare date is inclusive (whole day).")],
@@ -288,12 +288,12 @@ def build_server(
 
     if service.has_reminders:
 
-        @mcp.tool(annotations=READ)
+        @mcp.tool(title="List reminder lists", annotations=READ)
         def list_reminder_lists() -> list[ReminderList]:
             """List the reminder lists (id, title, account, whether reminders can be added)."""
             return _guard(service.list_reminder_lists)
 
-        @mcp.tool(annotations=READ)
+        @mcp.tool(title="List reminders", annotations=READ)
         def list_reminders(
             list_ids: Annotated[
                 list[str] | None, Field(description="Only these list ids (see list_reminder_lists).")
@@ -320,7 +320,7 @@ def build_server(
         return mcp
 
     # ---------------------------------------------------------------- writes
-    @mcp.tool(annotations=WRITE)
+    @mcp.tool(title="Create event", annotations=WRITE)
     def create_event(
         title: str,
         start: Annotated[str, Field(description="Start time, or the date for all-day events.")],
@@ -358,7 +358,7 @@ def build_server(
             )
         )
 
-    @mcp.tool(annotations=EDIT)
+    @mcp.tool(title="Update event", annotations=EDIT)
     def update_event(
         event_id: EventId,
         span: SpanArg = Span.THIS,
@@ -399,12 +399,12 @@ def build_server(
             )
         )
 
-    @mcp.tool(annotations=DELETE)
+    @mcp.tool(title="Delete event", annotations=DELETE)
     def delete_event(event_id: EventId, span: SpanArg = Span.THIS) -> DeleteResult:
         """Delete an event (or part of a series). Confirm with the user first."""
         return _guard(lambda: service.delete_event(event_id, span))
 
-    @mcp.tool(annotations=DELETE)
+    @mcp.tool(title="Apply several changes", annotations=DELETE)
     def apply_changes(
         changes: Annotated[
             list[BatchChange],
@@ -429,7 +429,7 @@ def build_server(
         what would change."""
         return _guard(lambda: service.apply_changes(changes, dry_run))
 
-    @mcp.tool(annotations=DELETE)
+    @mcp.tool(title="Undo a change", annotations=DELETE)
     def undo_change(
         change_id: Annotated[
             str | None, Field(description="From list_changes or apply_changes. Omit for the latest change.")
@@ -441,7 +441,7 @@ def build_server(
         exactly (edits to several occurrences of a repeating event, deleted invitations)."""
         return _guard(lambda: service.undo_change(change_id))
 
-    @mcp.tool(annotations=WRITE)
+    @mcp.tool(title="Import events from .ics", annotations=WRITE)
     def import_ics(
         ics: Annotated[str, Field(description="iCalendar text (the contents of a .ics file).")],
         calendar_id: Annotated[str | None, Field(description="Omit for the default calendar.")] = None,
@@ -465,7 +465,7 @@ def build_server(
 
     if service.can_reply:
 
-        @mcp.tool(annotations=REPLY)
+        @mcp.tool(title="Respond to invitation", annotations=REPLY)
         def respond_to_invitation(
             event_id: EventId,
             reply: Annotated[Reply, Field(description="Your answer.")],
@@ -481,7 +481,7 @@ def build_server(
 
     if service.has_reminders:
 
-        @mcp.tool(annotations=WRITE)
+        @mcp.tool(title="Create reminder", annotations=WRITE)
         def create_reminder(
             title: str,
             list_id: Annotated[str | None, Field(description="Omit for the default list.")] = None,
@@ -492,7 +492,7 @@ def build_server(
             """Add a reminder to Apple Reminders and return it with its id."""
             return _guard(lambda: service.create_reminder(title, list_id, due, notes, priority))
 
-        @mcp.tool(annotations=EDIT)
+        @mcp.tool(title="Update reminder", annotations=EDIT)
         def update_reminder(
             reminder_id: ReminderId,
             title: str | None = None,
@@ -512,7 +512,7 @@ def build_server(
                 )
             )
 
-        @mcp.tool(annotations=EDIT)
+        @mcp.tool(title="Complete reminder", annotations=EDIT)
         def complete_reminder(
             reminder_id: ReminderId,
             completed: Annotated[bool, Field(description="False marks it as not done again.")] = True,
@@ -520,12 +520,12 @@ def build_server(
             """Mark a reminder as done (or not done)."""
             return _guard(lambda: service.complete_reminder(reminder_id, completed))
 
-        @mcp.tool(annotations=DELETE)
+        @mcp.tool(title="Delete reminder", annotations=DELETE)
         def delete_reminder(reminder_id: ReminderId) -> ReminderDeleted:
             """Delete a reminder. It can't be undone: confirm with the user first."""
             return _guard(lambda: service.delete_reminder(reminder_id))
 
-    @mcp.tool(annotations=READ)
+    @mcp.tool(title="List recent changes", annotations=READ)
     def list_changes() -> list[ChangeInfo]:
         """Recent changes made through this server, newest first, and whether each can be undone."""
         return service.list_changes()

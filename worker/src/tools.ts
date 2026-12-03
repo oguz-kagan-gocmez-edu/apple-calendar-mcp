@@ -22,7 +22,7 @@ import type { CalendarService } from "./service";
 import { CalendarError } from "./store";
 import type { Zone } from "./time";
 
-export const VERSION = "0.4.1";
+export const VERSION = "0.4.2";
 
 export const INSTRUCTIONS = `\
 Tools for the user's Apple Calendar (the calendars in their iCloud account).
@@ -175,7 +175,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   // ---------------------------------------------------------------- reads
   mcp.registerTool(
     "get_time_context",
-    { description: "Current date, time and time zone of the user.", annotations: READ },
+    { title: "Get current date and time", description: "Current date, time and time zone of the user.", annotations: READ },
     () =>
       guard(() => {
         const ctx = service.timeContext();
@@ -185,13 +185,14 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
 
   mcp.registerTool(
     "list_calendars",
-    { description: "List calendars (id, title, account, whether events can be added).", annotations: READ },
+    { title: "List calendars", description: "List calendars (id, title, account, whether events can be added).", annotations: READ },
     () => guard(() => service.listCalendars()),
   );
 
   mcp.registerTool(
     "list_events",
     {
+      title: "List events",
       description: "Events overlapping a time range (max 366 days), recurring events expanded, sorted by start.",
       annotations: READ,
       inputSchema: z.object({
@@ -207,6 +208,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "search_events",
     {
+      title: "Search events",
       description: "Find events by text (case-insensitive).",
       annotations: READ,
       inputSchema: z.object({
@@ -226,6 +228,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "get_event",
     {
+      title: "Get event details",
       description: "Full details of one event occurrence, including attendees and repeat rule.",
       annotations: READ,
       inputSchema: z.object({ event_id: eventId }),
@@ -236,6 +239,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "find_free_slots",
     {
+      title: "Find free time",
       description:
         "Gaps of at least duration_minutes within working hours.\n\n" +
         "Ignores all-day events, events marked 'free', canceled events and invitations you declined.",
@@ -268,6 +272,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "agenda",
     {
+      title: "Show agenda",
       description:
         "A day (or a few) at a glance in one call: what's on now and next, all-day items,\n" +
         "every timed event, how busy the working hours are, free gaps left, overlapping\n" +
@@ -311,6 +316,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "find_conflicts",
     {
+      title: "Find conflicts",
       description:
         "Pairs of timed events that overlap and both take the time (double bookings).\n\n" +
         "Skips all-day events, events marked 'free', canceled events and invitations you declined.",
@@ -339,6 +345,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "calendar_stats",
     {
+      title: "Show calendar statistics",
       description:
         "Where the time goes: busy time per day, weekday, calendar and title, in and out of hours.\n\n" +
         'Use for "how busy was my month?", "how much time do I spend in meetings?" or "which day is\n' +
@@ -362,6 +369,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "find_duplicates",
     {
+      title: "Find duplicate events",
       description:
         "Events that look like copies: same title, start and end (often left by imports or sync).\n\n" +
         "Copies in different calendars count too. Nothing is deleted: show the groups to the user,\n" +
@@ -399,6 +407,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "export_ics",
     {
+      title: "Export events as .ics",
       description:
         "The events in a range as iCalendar (.ics) text, to share or move to another calendar app.\n\n" +
         "Repeating events are written as one event per occurrence in the range. Attendees are\n" +
@@ -430,6 +439,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "create_event",
     {
+      title: "Create event",
       description: "Create an event and return it with its new id.",
       annotations: WRITE,
       inputSchema: z.object(createFields),
@@ -440,6 +450,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "update_event",
     {
+      title: "Update event",
       description: "Change fields of an event. Only the fields you pass are modified.",
       annotations: EDIT,
       inputSchema: z.object({
@@ -465,6 +476,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "delete_event",
     {
+      title: "Delete event",
       description: "Delete an event (or part of a series). Confirm with the user first.",
       annotations: DELETE,
       inputSchema: z.object({ event_id: eventId, span }),
@@ -475,6 +487,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "apply_changes",
     {
+      title: "Apply several changes",
       description:
         "Apply several creates, updates and deletes at once, all-or-nothing.\n\n" +
         "Everything is checked before anything is written; if a change still fails, the earlier\n" +
@@ -511,6 +524,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "undo_change",
     {
+      title: "Undo a change",
       description:
         "Undo a change made through this server (create, update, delete or a batch).\n\n" +
         "Refuses if the event was edited again since, and for changes that can't be reversed\n" +
@@ -533,6 +547,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "import_ics",
     {
+      title: "Import events from .ics",
       description:
         "Add the events from iCalendar (.ics) text. The whole import can be undone with undo_change.\n\n" +
         "Takes one-off and simply repeating events, with reminders. Events it can't represent\n" +
@@ -565,6 +580,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "respond_to_invitation",
     {
+      title: "Respond to invitation",
       description:
         "Accept, decline or tentatively accept an invitation; the organizer is told.\n\n" +
         "Works for events where my_status is set (you are an attendee). Ask the user first.",
@@ -584,6 +600,7 @@ export function buildServer(service: CalendarService, opts: { readOnly?: boolean
   mcp.registerTool(
     "list_changes",
     {
+      title: "List recent changes",
       description: "Recent changes made through this server, newest first, and whether each can be undone.",
       annotations: READ,
     },

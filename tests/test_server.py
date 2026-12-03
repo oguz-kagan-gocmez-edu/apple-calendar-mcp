@@ -5,8 +5,12 @@ from typing import Any
 import pytest
 from mcp.client.client import Client
 
+from apple_calendar_mcp.memory_store import MemoryStore
+from apple_calendar_mcp.reminders import MemoryReminderStore
 from apple_calendar_mcp.server import build_server
 from apple_calendar_mcp.service import CalendarService
+
+from .conftest import IST
 
 pytestmark = pytest.mark.anyio
 
@@ -52,6 +56,17 @@ async def test_tool_catalogue_and_annotations(service: CalendarService) -> None:
     assert tools["delete_event"].annotations is not None
     assert tools["delete_event"].annotations.destructive_hint
     assert tools["list_events"].output_schema is not None
+
+
+async def test_every_tool_has_a_title_and_a_hint(store: MemoryStore) -> None:
+    """The plugin directory asks for both on every tool, the reminder tools included."""
+    service = CalendarService(store, IST, reminders=MemoryReminderStore(IST))
+    async with Client(build_server(service)) as client:
+        tools = (await client.list_tools()).tools
+    assert {"respond_to_invitation", "delete_reminder"} <= {t.name for t in tools}
+    for tool in tools:
+        assert tool.title, tool.name
+        assert tool.annotations is not None and tool.annotations.read_only_hint is not None, tool.name
 
 
 async def test_read_only_mode_hides_writes(service: CalendarService) -> None:
