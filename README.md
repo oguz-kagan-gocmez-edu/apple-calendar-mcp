@@ -133,15 +133,29 @@ You need [uv](https://docs.astral.sh/uv/) on your `PATH`. The first start takes 
 
 Then do the permission setup once. Ask Claude to *"set up calendar access"* and it runs `install-app` and `doctor` for you, or run them yourself as in [Setup](#setup). The plugin runs from source, so its `install-app` compiles the helper and needs the Xcode Command Line Tools; without them, `uvx apple-calendar-eventkit-mcp install-app` installs the same helper prebuilt, and the plugin uses it. If you set up the helper app before, the plugin reuses it. See [macOS permissions](#macos-permissions-read-this-if-nothing-works) for what the helper app is.
 
+Things to ask:
+
+- *"What does my week look like, and where do I have conflicts?"*
+- *"Find two free hours before Friday for the CS350 project and book them."*
+- *"Move all my Friday meetings to Monday. Show me the result before you change anything."*
+- *"What's due today in Reminders?"*
+
 Plain chats on claude.ai, the desktop app and phones don't run local servers. For those, use the [remote connector](#remote-connector-claudeai-web-and-mobile).
 
 ### What the plugin runs and sends
 
 - **What it starts.** Claude Code runs `uv run --locked --no-dev --project <plugin folder> apple-calendar-mcp`. On the first start uv installs the exact dependency versions from `uv.lock` (`mcp`, `pydantic`, `pyobjc-framework-EventKit` and what they need) from PyPI into a `.venv` inside the plugin folder, and downloads Python 3.11+ if none is installed. After a plugin update this happens once more.
-- **What it reads and writes.** The server only talks to macOS EventKit, the calendar database on your Mac. It makes no network requests of its own, keeps no copy of your events and writes no logs to disk. Events leave your Mac only as tool results inside your Claude conversation.
-- **Changes to your calendar.** Only through `create_event`, `update_event` and `delete_event`. They are marked as write and destructive tools, so Claude asks before running them. Start the server with `--read-only` to remove them.
+- **What it reads and writes.** The server only talks to macOS EventKit, the database behind Calendar and Reminders on your Mac. It makes no network requests of its own, has no analytics and writes no events, reminders or logs to disk. For undo, it keeps the last 50 calendar changes, with the events before and after, in memory until the server stops. What a tool returns goes into your Claude conversation; that is the only way your events and reminders leave your Mac through the plugin, and your Claude account's privacy settings apply there. Calendars synced to iCloud, Google or Exchange keep syncing through macOS as usual.
+- **Changes to your calendars and reminders.** Only through tools marked as writing or destructive, so Claude can ask before running them:
+  - events: `create_event`, `update_event`, `delete_event`, `apply_changes` (several at once), `import_ics` and `undo_change`;
+  - reminders: `create_reminder`, `update_reminder`, `complete_reminder` and `delete_reminder`.
+
+  Start the server with `--read-only` to remove all of them, with `--no-reminders` to leave Reminders out, or [hide single calendars](#choosing-which-calendars-claude-can-touch).
 - **The helper app.** `install-app` runs only when you (or Claude, with your go-ahead) run it. It writes the ad-hoc-signed `~/Applications/Apple Calendar MCP.app` around a ~70-line C launcher: compiled with `clang` from a checkout, or prebuilt in the PyPI package. Delete that app to remove it.
 - **No accounts or credentials.** The plugin asks for no passwords or tokens. Your calendar accounts stay configured in macOS.
+- **Questions.** Open an [issue](https://github.com/oguz-kagan-gocmez-edu/apple-calendar-mcp/issues); please leave private calendar details out of it.
+
+This section covers the plugin and the local server. The [remote connector](#security-notes) works differently: it runs on your own server or Cloudflare account and signs in to iCloud.
 
 This is an unofficial project and isn't affiliated with Apple.
 
