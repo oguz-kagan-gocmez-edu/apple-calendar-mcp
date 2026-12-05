@@ -1,0 +1,29 @@
+# The package's old PyPI name. It holds no code: it installs applecal-mcp of the
+# same version and keeps the old command, so `uvx apple-calendar-eventkit-mcp` setups keep working.
+# Released together with applecal-mcp by .github/workflows/release.yml.
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "apple-calendar-eventkit-mcp"
+version = "0.5.0"
+description = "Renamed to applecal-mcp. This package installs applecal-mcp."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Oğuz Kağan Göçmez" }]
+requires-python = ">=3.11"
+classifiers = ["Development Status :: 7 - Inactive"]
+dependencies = ["applecal-mcp==0.5.0"]
+
+[project.optional-dependencies]
+remote = ["applecal-mcp[remote]==0.5.0"]
+
+[project.scripts]
+apple-calendar-eventkit-mcp = "apple_calendar_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/oguz-kagan-gocmez-edu/apple-calendar-mcp"
+
+[tool.hatch.build.targets.wheel]
+bypass-selection = true

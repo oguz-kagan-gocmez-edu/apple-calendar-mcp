@@ -115,7 +115,7 @@ def build_app(
         raise AppBuildError(
             "clang not found, and this copy of apple-calendar-mcp has no prebuilt helper (it's from "
             "a git checkout). Either install the Xcode Command Line Tools (xcode-select --install), "
-            "or install the same helper ready-made from PyPI: uvx apple-calendar-eventkit-mcp install-app"
+            "or install the same helper ready-made from PyPI: uvx applecal-mcp install-app"
         )
     contents = app / "Contents"
     (contents / "MacOS").mkdir(parents=True, exist_ok=True)
@@ -165,7 +165,7 @@ def blocked_message(folder: Path) -> str:
     return (
         f"The helper app can't be used: this server runs from {folder}, which macOS doesn't let "
         "the helper read. Move the checkout out of Desktop, Documents and Downloads (e.g. to "
-        "~/src), or install from PyPI (`uvx apple-calendar-eventkit-mcp`)."
+        "~/src), or install from PyPI (`uvx applecal-mcp`)."
     )
 
 

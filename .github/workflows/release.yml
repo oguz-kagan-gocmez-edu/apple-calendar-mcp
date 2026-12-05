@@ -49,9 +49,11 @@ jobs:
           server="$(jq -r .version server.json)"
           server_pkg="$(jq -r '.packages[0].version' server.json)"
           bundle="$(jq -r .version mcpb/manifest.json)"
-          bundle_pin="$(sed -nE 's/.*"apple-calendar-eventkit-mcp==([^"]+)".*/\1/p' mcpb/pyproject.toml)"
-          echo "tag=$tag pyproject=$project __init__=$package server.json=$server/$server_pkg mcpb=$bundle/$bundle_pin"
-          for v in "$project" "$package" "$server" "$server_pkg" "$bundle" "$bundle_pin"; do
+          bundle_pin="$(sed -nE 's/.*"applecal-mcp==([^"]+)".*/\1/p' mcpb/pyproject.toml)"
+          old="$(uv version --short --directory legacy/apple-calendar-eventkit-mcp)"
+          old_pin="$(sed -nE 's/^dependencies = \["applecal-mcp==([^"]+)"\]$/\1/p' legacy/apple-calendar-eventkit-mcp/pyproject.toml)"
+          echo "tag=$tag pyproject=$project __init__=$package server.json=$server/$server_pkg mcpb=$bundle/$bundle_pin old-name=$old/$old_pin"
+          for v in "$project" "$package" "$server" "$server_pkg" "$bundle" "$bundle_pin" "$old" "$old_pin"; do
             [ "$v" = "$tag" ] || { echo "::error::version $v doesn't match tag v$tag"; exit 1; }
           done
 
@@ -84,7 +86,15 @@ jobs:
           unzip -p dist/*.whl '*.dist-info/METADATA' | grep -q "mcp-name: $name" \
             || { echo "::error::README is missing 'mcp-name: $name'"; exit 1; }
 
-      - run: uv publish --trusted-publishing always
+      # The old name, apple-calendar-eventkit-mcp: an empty package that
+      # installs this version of applecal-mcp. Built after the checks above,
+      # which look at the one applecal-mcp wheel in dist/.
+      - run: uv build legacy/apple-calendar-eventkit-mcp --out-dir dist
+
+      # applecal-mcp goes first, so the old name never points at a version
+      # PyPI doesn't have yet.
+      - run: uv publish --trusted-publishing always dist/applecal_mcp-*
+      - run: uv publish --trusted-publishing always dist/apple_calendar_eventkit_mcp-*
 
   registry:
     name: Publish to the MCP Registry
@@ -101,7 +111,7 @@ jobs:
       - name: Wait until PyPI serves the new version
         run: |
           set -euo pipefail
-          url="https://pypi.org/pypi/apple-calendar-eventkit-mcp/${GITHUB_REF_NAME#v}/json"
+          url="https://pypi.org/pypi/applecal-mcp/${GITHUB_REF_NAME#v}/json"
           for _ in $(seq 30); do
             curl --fail --silent --output /dev/null "$url" && exit 0
             sleep 10

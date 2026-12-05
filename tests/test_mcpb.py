@@ -23,7 +23,19 @@ PROJECT = tomllib.loads((ROOT / "mcpb" / "pyproject.toml").read_text("utf-8"))["
 
 def test_versions_match_the_package() -> None:
     assert MANIFEST["version"] == PROJECT["version"] == __version__
-    assert PROJECT["dependencies"] == [f"apple-calendar-eventkit-mcp=={__version__}"]
+    assert PROJECT["dependencies"] == [f"applecal-mcp=={__version__}"]
+
+
+def test_old_name_installs_this_version() -> None:
+    """apple-calendar-eventkit-mcp, the old PyPI name, only points at applecal-mcp."""
+    old = ROOT / "legacy" / "apple-calendar-eventkit-mcp" / "pyproject.toml"
+    project = tomllib.loads(old.read_text("utf-8"))["project"]
+    assert project["version"] == __version__
+    assert project["dependencies"] == [f"applecal-mcp=={__version__}"]
+    assert project["optional-dependencies"]["remote"] == [f"applecal-mcp[remote]=={__version__}"]
+    assert project["scripts"] == {"apple-calendar-eventkit-mcp": "apple_calendar_mcp.cli:main"}
+    new = tomllib.loads((ROOT / "pyproject.toml").read_text("utf-8"))["project"]
+    assert "apple-calendar-eventkit-mcp" not in new["scripts"]  # the two would clash in one environment
 
 
 @pytest.mark.anyio
