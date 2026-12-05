@@ -224,7 +224,7 @@ def test_install_app_off_macos(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_real_invocation_relaunches_via_helper(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(sys, "argv", ["apple-calendar-mcp", "doctor"])
+    monkeypatch.setattr(sys, "argv", ["applecal-mcp", "doctor"])
     monkeypatch.setattr(macos_app, "relaunch_command", lambda argv: ["/helper", *argv])
 
     class Relaunched(Exception):

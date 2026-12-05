@@ -204,7 +204,7 @@ class EventKitStore:
         if not done.wait(self.access_timeout):
             raise PermissionDeniedError(
                 "Timed out waiting for the macOS calendar permission prompt. Run "
-                "`apple-calendar-mcp doctor` in Terminal, or grant access under "
+                "`applecal-mcp doctor` in Terminal, or grant access under "
                 "System Settings > Privacy & Security > Calendars."
             )
         if not result.get("granted"):
@@ -218,7 +218,7 @@ class EventKitStore:
                     + (
                         _helper_unusable()
                         or "The app that started this server cannot ask for calendar access. Run "
-                        "`apple-calendar-mcp install-app`, then `apple-calendar-mcp doctor`."
+                        "`applecal-mcp install-app`, then `applecal-mcp doctor`."
                     )
                 )
             raise PermissionDeniedError(f"Calendar access was not granted{detail}.")
@@ -555,7 +555,7 @@ class EventKitStore:
         if not done.wait(self.access_timeout):
             raise PermissionDeniedError(
                 "Timed out waiting for the macOS Reminders permission prompt. Run "
-                "`apple-calendar-mcp doctor` in Terminal, or grant access under "
+                "`applecal-mcp doctor` in Terminal, or grant access under "
                 "System Settings > Privacy & Security > Reminders."
             )
         if not result.get("granted"):
@@ -566,8 +566,8 @@ class EventKitStore:
                     f"macOS refused Reminders access without showing a prompt{detail}. "
                     + (
                         _helper_unusable()
-                        or "Reinstall the helper app so it can ask (`apple-calendar-mcp install-app`), "
-                        "then run `apple-calendar-mcp doctor`."
+                        or "Reinstall the helper app so it can ask (`applecal-mcp install-app`), "
+                        "then run `applecal-mcp doctor`."
                     )
                 )
             raise PermissionDeniedError(f"Reminders access was not granted{detail}.")

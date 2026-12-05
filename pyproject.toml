@@ -25,8 +25,9 @@ dependencies = [
 ]
 
 [project.scripts]
-apple-calendar-mcp = "apple_calendar_mcp.cli:main"
 applecal-mcp = "apple_calendar_mcp.cli:main"
+# The command's name before 0.5.0, kept so existing configs keep working.
+apple-calendar-mcp = "apple_calendar_mcp.cli:main"
 
 [project.optional-dependencies]
 remote = [

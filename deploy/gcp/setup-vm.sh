@@ -26,10 +26,10 @@ sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plug
 sudo usermod -aG docker "$USER"
 
 # The code, and a private .env to fill in.
-if [ ! -d apple-calendar-mcp ]; then
-  git clone https://github.com/oguz-kagan-gocmez-edu/apple-calendar-mcp.git
+if [ ! -d applecal-mcp ]; then
+  git clone https://github.com/oguz-kagan-gocmez-edu/applecal-mcp.git
 fi
-cd apple-calendar-mcp
+cd applecal-mcp
 if [ ! -f .env ]; then
   cp .env.example .env
   chmod 600 .env
@@ -41,9 +41,9 @@ cat <<NEXT
 
 Done. Next:
   1. Log out and back in (so docker works without sudo).
-  2. nano ~/apple-calendar-mcp/.env  and set:
+  2. nano ~/applecal-mcp/.env  and set:
        CALDAV_USERNAME, CALDAV_PASSWORD, CONNECTOR_PASSWORD,
        DOMAIN=${ip//./-}.sslip.io
        PUBLIC_URL=https://${ip//./-}.sslip.io
-  3. cd ~/apple-calendar-mcp && docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
+  3. cd ~/applecal-mcp && docker compose -f docker-compose.yml -f docker-compose.https.yml up -d --build
 NEXT

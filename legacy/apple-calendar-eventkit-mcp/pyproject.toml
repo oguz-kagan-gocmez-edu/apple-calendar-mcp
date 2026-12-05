@@ -23,7 +23,7 @@ remote = ["applecal-mcp[remote]==0.5.0"]
 apple-calendar-eventkit-mcp = "apple_calendar_mcp.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/oguz-kagan-gocmez-edu/apple-calendar-mcp"
+Homepage = "https://github.com/oguz-kagan-gocmez-edu/applecal-mcp"
 
 [tool.hatch.build.targets.wheel]
 bypass-selection = true

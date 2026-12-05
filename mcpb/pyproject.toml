@@ -1,7 +1,7 @@
 # The Claude Desktop extension. Claude Desktop installs these dependencies with uv;
 # the server itself comes from PyPI, so the bundle carries no code of its own.
 [project]
-name = "apple-calendar-mcp-extension"
+name = "applecal-mcp-extension"
 version = "0.5.0"
 requires-python = ">=3.11"
 dependencies = ["applecal-mcp==0.5.0"]

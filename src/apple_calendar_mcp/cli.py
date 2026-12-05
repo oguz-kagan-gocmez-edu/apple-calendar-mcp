@@ -1,15 +1,15 @@
 """Command-line entry point.
 
-    apple-calendar-mcp                 # serve over stdio with EventKit (macOS)
-    apple-calendar-mcp --read-only     # expose only the read tools
-    apple-calendar-mcp --hidden-calendars Family --read-only-calendars Work
+    applecal-mcp                 # serve over stdio with EventKit (macOS)
+    applecal-mcp --read-only     # expose only the read tools
+    applecal-mcp --hidden-calendars Family --read-only-calendars Work
                                        # per-calendar access (ids or titles)
-    apple-calendar-mcp --no-reminders  # calendar only: no Reminders tools, no Reminders prompt
-    apple-calendar-mcp --backend memory --demo   # fake data, any OS
-    apple-calendar-mcp doctor          # check/prompt calendar permission
-    apple-calendar-mcp install-app     # build the helper app that owns the permission (macOS)
-    apple-calendar-mcp --backend caldav doctor   # iCloud/CalDAV, configured via CALDAV_* env vars
-    apple-calendar-mcp serve-http      # remote connector for claude.ai (CalDAV + OAuth over HTTP)
+    applecal-mcp --no-reminders  # calendar only: no Reminders tools, no Reminders prompt
+    applecal-mcp --backend memory --demo   # fake data, any OS
+    applecal-mcp doctor          # check/prompt calendar permission
+    applecal-mcp install-app     # build the helper app that owns the permission (macOS)
+    applecal-mcp --backend caldav doctor   # iCloud/CalDAV, configured via CALDAV_* env vars
+    applecal-mcp serve-http      # remote connector for claude.ai (CalDAV + OAuth over HTTP)
 
 stdout carries the MCP protocol, so all diagnostics go to stderr.
 """
@@ -153,7 +153,7 @@ def _doctor_caldav(tz: tzinfo, policy: AccessPolicy) -> int:
 
 
 def _doctor(args: argparse.Namespace) -> int:
-    print(f"apple-calendar-mcp {__version__}")
+    print(f"applecal-mcp {__version__}")
     tz = resolve_local_tz(args.timezone)
     print(f"time zone          : {tz_name(tz)}")
     policy = access_policy(args)
@@ -175,7 +175,7 @@ def _doctor(args: argparse.Namespace) -> int:
     elif os.access(macos_app.launcher_path(app), os.X_OK):
         print("helper app         : installed, but not used (APPLE_CALENDAR_MCP_NO_APP is set)")
     else:
-        print("helper app         : not installed (run: apple-calendar-mcp install-app)")
+        print("helper app         : not installed (run: applecal-mcp install-app)")
     print(f"permission (before): {EventKitStore.authorization_status()}")
     store = EventKitStore(tz)
     try:
@@ -201,7 +201,7 @@ def _doctor(args: argparse.Namespace) -> int:
     if not os.environ.get(macos_app.VIA_APP_ENV) and blocked is None:
         print(
             "\nNote: macOS grants calendar access per *host app*. This check used the app\n"
-            "you ran it from (e.g. Terminal). Run `apple-calendar-mcp install-app` so the\n"
+            "you ran it from (e.g. Terminal). Run `applecal-mcp install-app` so the\n"
             "permission belongs to the server itself, whichever app starts it."
         )
     return 0
@@ -220,12 +220,12 @@ def _install_app(args: argparse.Namespace) -> int:
         return 1
     how = "prebuilt launcher" if source == "prebuilt" else "launcher compiled from source"
     print(f"Installed {app} ({how})")
-    print("Next: run `apple-calendar-mcp doctor` and click Allow Full Access for 'Apple Calendar MCP'.")
+    print("Next: run `applecal-mcp doctor` and click Allow Full Access for 'Apple Calendar MCP'.")
     return 0
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="apple-calendar-mcp", description=__doc__.split("\n\n")[0])
+    parser = argparse.ArgumentParser(prog="applecal-mcp", description=__doc__.split("\n\n")[0])
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     parser.add_argument(
         "--backend",

@@ -1,5 +1,5 @@
 # Remote connector image: CalDAV (iCloud) backend served over HTTP with OAuth.
-# Build:  docker build -t apple-calendar-mcp .
+# Build:  docker build -t applecal-mcp .
 # Run:    docker compose up -d   (reads .env, see .env.example)
 FROM python:3.13-slim
 
@@ -27,4 +27,4 @@ VOLUME ["/data"]
 HEALTHCHECK --interval=30s --timeout=5s \
     CMD ["python", "-c", "import os, urllib.request; urllib.request.urlopen(f'http://127.0.0.1:{os.environ[\"PORT\"]}/healthz', timeout=4)"]
 
-CMD ["apple-calendar-mcp", "serve-http"]
+CMD ["applecal-mcp", "serve-http"]

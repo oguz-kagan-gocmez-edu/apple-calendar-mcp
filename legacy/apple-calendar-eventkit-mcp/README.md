@@ -10,4 +10,4 @@ uvx applecal-mcp doctor
 claude mcp add apple-calendar -s user -- uvx applecal-mcp
 ```
 
-or `pip install applecal-mcp`. Documentation: https://github.com/oguz-kagan-gocmez-edu/apple-calendar-mcp
+or `pip install applecal-mcp`. Documentation: https://github.com/oguz-kagan-gocmez-edu/applecal-mcp

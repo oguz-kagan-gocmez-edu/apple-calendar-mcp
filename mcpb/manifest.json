@@ -1,7 +1,7 @@
 {
   "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/dist/mcpb-manifest.schema.json",
   "manifest_version": "0.4",
-  "name": "apple-calendar-mcp",
+  "name": "applecal-mcp",
   "display_name": "Apple Calendar",
   "version": "0.5.0",
   "description": "Read and manage Apple Calendar and Reminders on your Mac: events, free time, conflicts, undo.",
@@ -12,11 +12,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/oguz-kagan-gocmez-edu/apple-calendar-mcp"
+    "url": "https://github.com/oguz-kagan-gocmez-edu/applecal-mcp"
   },
-  "homepage": "https://github.com/oguz-kagan-gocmez-edu/apple-calendar-mcp",
-  "documentation": "https://github.com/oguz-kagan-gocmez-edu/apple-calendar-mcp#readme",
-  "support": "https://github.com/oguz-kagan-gocmez-edu/apple-calendar-mcp/issues",
+  "homepage": "https://github.com/oguz-kagan-gocmez-edu/applecal-mcp",
+  "documentation": "https://github.com/oguz-kagan-gocmez-edu/applecal-mcp#readme",
+  "support": "https://github.com/oguz-kagan-gocmez-edu/applecal-mcp/issues",
   "icon": "icon.png",
   "server": {
     "type": "uv",

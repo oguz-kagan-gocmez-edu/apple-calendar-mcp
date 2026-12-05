@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Pack the Claude Desktop extension (dist/apple-calendar-mcp-<version>.mcpb).
+# Pack the Claude Desktop extension (dist/applecal-mcp-<version>.mcpb).
 #
 # The bundle holds only mcpb/ and the icon: Claude Desktop installs the server
 # from PyPI with uv, so it must already be published at the pinned version.
@@ -16,5 +16,5 @@ cp .claude-plugin/icon.png "$stage/icon.png"
 
 mkdir -p dist
 npx --yes "@anthropic-ai/mcpb@$MCPB_VERSION" validate "$stage/manifest.json"
-npx --yes "@anthropic-ai/mcpb@$MCPB_VERSION" pack "$stage" "dist/apple-calendar-mcp-$version.mcpb"
-echo "dist/apple-calendar-mcp-$version.mcpb"
+npx --yes "@anthropic-ai/mcpb@$MCPB_VERSION" pack "$stage" "dist/applecal-mcp-$version.mcpb"
+echo "dist/applecal-mcp-$version.mcpb"
