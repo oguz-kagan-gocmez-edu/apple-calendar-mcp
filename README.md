@@ -424,7 +424,7 @@ CI cannot click "Allow" in a permission dialog. Before a release, run through th
 
 Up to 0.4.2 the project went by two names: `apple-calendar-mcp` (the repository, the command and the plugin) and `apple-calendar-eventkit-mcp` (the PyPI package). From 0.5.0 on it is `applecal-mcp` everywhere. Existing setups keep working:
 
-- **PyPI.** `apple-calendar-eventkit-mcp` is now an empty package that installs `applecal-mcp` of the same version and keeps its own command, so `uvx apple-calendar-eventkit-mcp` still runs the server.
+- **PyPI.** From 0.5.1 on, `apple-calendar-eventkit-mcp` is an empty package that installs `applecal-mcp` of the same version and keeps its own command, so `uvx apple-calendar-eventkit-mcp` still runs the server.
 - **Command.** `apple-calendar-mcp` still works as a second name for `applecal-mcp`.
 - **Repository.** The old GitHub address redirects to the new one.
 - **Claude Code plugin.** The plugin's name changed with it, so reinstall it once: `/plugin uninstall apple-calendar-mcp`, then install `applecal-mcp` as in [Claude plugin](#claude-plugin).

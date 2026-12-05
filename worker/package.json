@@ -1,6 +1,6 @@
 {
   "name": "applecal-mcp-worker",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "description": "Apple Calendar (iCloud) MCP connector for claude.ai, on Cloudflare Workers' free plan.",
   "license": "MIT",
