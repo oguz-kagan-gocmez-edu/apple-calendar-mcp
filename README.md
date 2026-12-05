@@ -183,7 +183,7 @@ claude mcp add apple-calendar -s user -- uvx applecal-mcp
 
 In Claude Desktop, use `"command": "/opt/homebrew/bin/uvx"` and `"args": ["applecal-mcp"]` (run `which uvx` for your path). To install it into an environment of your own instead, run `pip install applecal-mcp`.
 
-Until 0.4.2 the package was called `apple-calendar-eventkit-mcp`. See [Renamed in 0.5.0](#renamed-in-050).
+Up to 0.4.2 the package was called `apple-calendar-eventkit-mcp`. See [Renamed in 0.5.0](#renamed-in-050).
 
 ### Claude Desktop
 
@@ -422,16 +422,16 @@ CI cannot click "Allow" in a permission dialog. Before a release, run through th
 
 ## Renamed in 0.5.0
 
-Up to 0.4.2 the project went by two names: `apple-calendar-mcp` (the repository, the command and the plugin) and `apple-calendar-eventkit-mcp` (the PyPI package). From 0.5.0 on it is `applecal-mcp` everywhere. Existing setups keep working:
+Up to 0.4.2 the project went by two names: `apple-calendar-mcp` (the repository, the command and the plugin) and `apple-calendar-eventkit-mcp` (the PyPI package). From 0.5.0 on it is `applecal-mcp` everywhere:
 
-- **PyPI.** From 0.5.1 on, `apple-calendar-eventkit-mcp` is an empty package that installs `applecal-mcp` of the same version and keeps its own command, so `uvx apple-calendar-eventkit-mcp` still runs the server.
+- **PyPI.** `apple-calendar-eventkit-mcp` has been removed from PyPI. Replace it with `applecal-mcp` in your config: `uvx applecal-mcp` instead of `uvx apple-calendar-eventkit-mcp`, and `pip install applecal-mcp`.
 - **Command.** `apple-calendar-mcp` still works as a second name for `applecal-mcp`.
 - **Repository.** The old GitHub address redirects to the new one.
 - **Claude Code plugin.** The plugin's name changed with it, so reinstall it once: `/plugin uninstall apple-calendar-mcp`, then install `applecal-mcp` as in [Claude plugin](#claude-plugin).
 - **Claude Desktop extension.** Install the new `.mcpb` file and remove the old *Apple Calendar* extension.
 - **Unchanged:** the helper app `Apple Calendar MCP.app` (renaming it would make macOS ask for calendar access again) and the Cloudflare Worker's address (renaming it would change your connector URL).
 
-Switch your configs to `applecal-mcp` when you next touch them.
+A config that still runs `apple-calendar-eventkit-mcp` no longer starts; switch it to `applecal-mcp`. Configs that use the `apple-calendar-mcp` command can wait.
 
 ## Limitations and roadmap
 
