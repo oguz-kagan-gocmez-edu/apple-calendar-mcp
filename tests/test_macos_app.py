@@ -109,9 +109,7 @@ def test_build_app_compiles_and_signs(tmp_path: Path, monkeypatch: pytest.Monkey
 
 def test_build_app_without_clang(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(shutil, "which", lambda name: None)
-    with pytest.raises(
-        macos_app.AppBuildError, match=r"xcode-select --install.*uvx apple-calendar-eventkit-mcp"
-    ):
+    with pytest.raises(macos_app.AppBuildError, match=r"xcode-select --install.*uvx applecal-mcp"):
         macos_app.build_app(tmp_path / "Test.app")
 
 
@@ -192,7 +190,7 @@ class TestProtectedFolders:
 
     def test_message_names_the_way_out(self, tmp_path: Path) -> None:
         msg = macos_app.blocked_message(tmp_path / "Desktop")
-        assert "Desktop" in msg and "uvx apple-calendar-eventkit-mcp" in msg
+        assert "Desktop" in msg and "uvx applecal-mcp" in msg
 
 
 def test_unusable_reason_needs_both(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

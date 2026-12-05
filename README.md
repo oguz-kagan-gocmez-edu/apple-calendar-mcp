@@ -131,7 +131,7 @@ On Claude Code older than 2.1.275, add the marketplace first:
 
 You need [uv](https://docs.astral.sh/uv/) on your `PATH`. The first start takes a little longer while uv installs the dependencies.
 
-Then do the permission setup once. Ask Claude to *"set up calendar access"* and it runs `install-app` and `doctor` for you, or run them yourself as in [Setup](#setup). The plugin runs from source, so its `install-app` compiles the helper and needs the Xcode Command Line Tools; without them, `uvx apple-calendar-eventkit-mcp install-app` installs the same helper prebuilt, and the plugin uses it. If you set up the helper app before, the plugin reuses it. See [macOS permissions](#macos-permissions-read-this-if-nothing-works) for what the helper app is.
+Then do the permission setup once. Ask Claude to *"set up calendar access"* and it runs `install-app` and `doctor` for you, or run them yourself as in [Setup](#setup). The plugin runs from source, so its `install-app` compiles the helper and needs the Xcode Command Line Tools; without them, `uvx applecal-mcp install-app` installs the same helper prebuilt, and the plugin uses it. If you set up the helper app before, the plugin reuses it. See [macOS permissions](#macos-permissions-read-this-if-nothing-works) for what the helper app is.
 
 Things to ask:
 
@@ -173,15 +173,17 @@ uv run apple-calendar-mcp doctor        # asks for permission, lists your calend
 
 ### Without cloning (PyPI)
 
-The server is also on PyPI as [`apple-calendar-eventkit-mcp`](https://pypi.org/project/apple-calendar-eventkit-mcp/), so `uvx` can run it without a clone. This is the easiest setup: the package carries the helper's launcher prebuilt (for Apple silicon and Intel), so nothing is compiled and Xcode isn't needed:
+The server is also on PyPI as [`applecal-mcp`](https://pypi.org/project/applecal-mcp/), so `uvx` can run it without a clone. This is the easiest setup: the package carries the helper's launcher prebuilt (for Apple silicon and Intel), so nothing is compiled and Xcode isn't needed:
 
 ```bash
-uvx apple-calendar-eventkit-mcp install-app
-uvx apple-calendar-eventkit-mcp doctor
-claude mcp add apple-calendar -s user -- uvx apple-calendar-eventkit-mcp
+uvx applecal-mcp install-app
+uvx applecal-mcp doctor
+claude mcp add apple-calendar -s user -- uvx applecal-mcp
 ```
 
-In Claude Desktop, use `"command": "/opt/homebrew/bin/uvx"` and `"args": ["apple-calendar-eventkit-mcp"]` (run `which uvx` for your path). The PyPI name differs from the repository's because `apple-calendar-mcp` was already taken there; the command inside stays `apple-calendar-mcp`.
+In Claude Desktop, use `"command": "/opt/homebrew/bin/uvx"` and `"args": ["applecal-mcp"]` (run `which uvx` for your path). To install it into an environment of your own instead, run `pip install applecal-mcp`; the commands `applecal-mcp` and `apple-calendar-mcp` are the same program.
+
+Until 0.4.2 the package was called `apple-calendar-eventkit-mcp` (`apple-calendar-mcp` was already taken on PyPI). That name still works: from 0.5.0 on it is an empty package that installs `applecal-mcp` of the same version and keeps the `apple-calendar-eventkit-mcp` command, so existing setups keep working. Switch to `applecal-mcp` when you next touch your config.
 
 ### Claude Desktop
 

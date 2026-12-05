@@ -33,7 +33,7 @@ uv run --locked --no-dev --project "${CLAUDE_PLUGIN_ROOT}" apple-calendar-mcp in
 uv run --locked --no-dev --project "${CLAUDE_PLUGIN_ROOT}" apple-calendar-mcp doctor
 ```
 
-If `install-app` says clang wasn't found, the plugin (which runs from source) can't compile the helper. Offer the user two options: install the Xcode Command Line Tools (`xcode-select --install`), or install the same helper prebuilt from PyPI with `uvx apple-calendar-eventkit-mcp install-app` (needs no compiler; the plugin then uses that helper). Then run `doctor` as above.
+If `install-app` says clang wasn't found, the plugin (which runs from source) can't compile the helper. Offer the user two options: install the Xcode Command Line Tools (`xcode-select --install`), or install the same helper prebuilt from PyPI with `uvx applecal-mcp install-app` (needs no compiler; the plugin then uses that helper). Then run `doctor` as above.
 
 `install-app` builds a small helper app, `~/Applications/Apple Calendar MCP.app`, that holds the calendar permission. `doctor` makes macOS show the permission prompt: the user must choose **Allow Full Access** ("Add Events Only" can't read events). Then restart the session so the server starts again.
 
