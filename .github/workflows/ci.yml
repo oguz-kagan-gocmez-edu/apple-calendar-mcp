@@ -41,7 +41,7 @@ jobs:
       - if: runner.os == 'macOS'
         run: |
           set -euo pipefail
-          out="$(uv run apple-calendar-mcp install-app --dest "$RUNNER_TEMP/Apple Calendar MCP.app")"
+          out="$(uv run applecal-mcp install-app --dest "$RUNNER_TEMP/Apple Calendar MCP.app")"
           echo "$out"; grep -q "compiled from source" <<<"$out"
           codesign --verify --verbose "$RUNNER_TEMP/Apple Calendar MCP.app"
           "$RUNNER_TEMP/Apple Calendar MCP.app/Contents/MacOS/apple-calendar-mcp-launcher" /bin/echo launcher-ok
@@ -55,7 +55,7 @@ jobs:
           uv build --wheel -o "$RUNNER_TEMP/dist"
           uv venv "$RUNNER_TEMP/venv"
           uv pip install --python "$RUNNER_TEMP/venv/bin/python" "$RUNNER_TEMP"/dist/*.whl
-          out="$(PATH=/usr/bin:/bin "$RUNNER_TEMP/venv/bin/apple-calendar-mcp" install-app --dest "$RUNNER_TEMP/Prebuilt.app")"
+          out="$(PATH=/usr/bin:/bin "$RUNNER_TEMP/venv/bin/applecal-mcp" install-app --dest "$RUNNER_TEMP/Prebuilt.app")"
           echo "$out"; grep -q "(prebuilt launcher)" <<<"$out"
           codesign --verify --verbose "$RUNNER_TEMP/Prebuilt.app"
           "$RUNNER_TEMP/Prebuilt.app/Contents/MacOS/apple-calendar-mcp-launcher" /bin/echo launcher-ok
@@ -65,13 +65,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t apple-calendar-mcp .
+      - run: docker build -t applecal-mcp .
       # Start with demo data (no iCloud account in CI) and check it serves and requires a token.
       - run: |
           docker run -d --name cal -p 8000:8000 \
             --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
             -e PUBLIC_URL=http://localhost:8000 -e CONNECTOR_PASSWORD=ci-only-password-123 \
-            apple-calendar-mcp apple-calendar-mcp --backend memory --demo serve-http
+            applecal-mcp applecal-mcp --backend memory --demo serve-http
           for i in $(seq 1 30); do curl -fs http://localhost:8000/healthz && break; sleep 1; done
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:8000/mcp)" = "401"
           docker logs cal

@@ -4,7 +4,7 @@ Since macOS 14, a calendar permission request is refused without a prompt
 unless the *responsible* app (the one that started us, e.g. Claude or
 Terminal) declares NSCalendarsFullAccessUsageDescription, and neither does.
 
-`apple-calendar-mcp install-app` builds a tiny app bundle that declares it.
+`applecal-mcp install-app` builds a tiny app bundle that declares it.
 Releases on PyPI carry the launcher prebuilt (a universal binary compiled by
 the release workflow from macos_helper/launcher.c), so installing needs no
 compiler; from a git checkout it is compiled with clang. Once installed,
@@ -113,7 +113,7 @@ def build_app(
     clang = None if prebuilt else shutil.which("clang")
     if prebuilt is None and clang is None:
         raise AppBuildError(
-            "clang not found, and this copy of apple-calendar-mcp has no prebuilt helper (it's from "
+            "clang not found, and this copy of applecal-mcp has no prebuilt helper (it's from "
             "a git checkout). Either install the Xcode Command Line Tools (xcode-select --install), "
             "or install the same helper ready-made from PyPI: uvx applecal-mcp install-app"
         )

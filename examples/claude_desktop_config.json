@@ -4,9 +4,9 @@
       "command": "/opt/homebrew/bin/uv",
       "args": [
         "--directory",
-        "/Users/YOU/Projects/apple-calendar-mcp",
+        "/Users/YOU/Projects/applecal-mcp",
         "run",
-        "apple-calendar-mcp"
+        "applecal-mcp"
       ]
     }
   }
