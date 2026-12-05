@@ -86,15 +86,25 @@ jobs:
           unzip -p dist/*.whl '*.dist-info/METADATA' | grep -q "mcp-name: $name" \
             || { echo "::error::README is missing 'mcp-name: $name'"; exit 1; }
 
-      # The old name, apple-calendar-eventkit-mcp: an empty package that
-      # installs this version of applecal-mcp. Built after the checks above,
-      # which look at the one applecal-mcp wheel in dist/.
-      - run: uv build legacy/apple-calendar-eventkit-mcp --out-dir dist
+      - run: uv publish --trusted-publishing always
 
-      # applecal-mcp goes first, so the old name never points at a version
-      # PyPI doesn't have yet.
-      - run: uv publish --trusted-publishing always dist/applecal_mcp-*
-      - run: uv publish --trusted-publishing always dist/apple_calendar_eventkit_mcp-*
+  old-name:
+    # apple-calendar-eventkit-mcp, the name before 0.5.0: an empty package that
+    # installs this version of applecal-mcp. Its own job, after applecal-mcp is
+    # up, so the old name never points at a missing version, and so a problem
+    # here doesn't hold back the registry or the desktop extension.
+    name: Publish the old PyPI name
+    needs: pypi
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write # PyPI trusted publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - run: uv build legacy/apple-calendar-eventkit-mcp --out-dir dist
+      - run: uv publish --trusted-publishing always
 
   registry:
     name: Publish to the MCP Registry

@@ -7,17 +7,17 @@ build-backend = "hatchling.build"
 
 [project]
 name = "apple-calendar-eventkit-mcp"
-version = "0.5.0"
+version = "0.5.1"
 description = "Renamed to applecal-mcp. This package installs applecal-mcp."
 readme = "README.md"
 license = "MIT"
 authors = [{ name = "Oğuz Kağan Göçmez" }]
 requires-python = ">=3.11"
 classifiers = ["Development Status :: 7 - Inactive"]
-dependencies = ["applecal-mcp==0.5.0"]
+dependencies = ["applecal-mcp==0.5.1"]
 
 [project.optional-dependencies]
-remote = ["applecal-mcp[remote]==0.5.0"]
+remote = ["applecal-mcp[remote]==0.5.1"]
 
 [project.scripts]
 apple-calendar-eventkit-mcp = "apple_calendar_mcp.cli:main"

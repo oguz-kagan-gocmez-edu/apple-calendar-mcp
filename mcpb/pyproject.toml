@@ -2,9 +2,9 @@
 # the server itself comes from PyPI, so the bundle carries no code of its own.
 [project]
 name = "applecal-mcp-extension"
-version = "0.5.0"
+version = "0.5.1"
 requires-python = ">=3.11"
-dependencies = ["applecal-mcp==0.5.0"]
+dependencies = ["applecal-mcp==0.5.1"]
 
 [tool.uv]
 package = false
