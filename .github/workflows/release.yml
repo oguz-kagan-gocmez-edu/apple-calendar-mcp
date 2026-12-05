@@ -50,10 +50,8 @@ jobs:
           server_pkg="$(jq -r '.packages[0].version' server.json)"
           bundle="$(jq -r .version mcpb/manifest.json)"
           bundle_pin="$(sed -nE 's/.*"applecal-mcp==([^"]+)".*/\1/p' mcpb/pyproject.toml)"
-          old="$(uv version --short --directory legacy/apple-calendar-eventkit-mcp)"
-          old_pin="$(sed -nE 's/^dependencies = \["applecal-mcp==([^"]+)"\]$/\1/p' legacy/apple-calendar-eventkit-mcp/pyproject.toml)"
-          echo "tag=$tag pyproject=$project __init__=$package server.json=$server/$server_pkg mcpb=$bundle/$bundle_pin old-name=$old/$old_pin"
-          for v in "$project" "$package" "$server" "$server_pkg" "$bundle" "$bundle_pin" "$old" "$old_pin"; do
+          echo "tag=$tag pyproject=$project __init__=$package server.json=$server/$server_pkg mcpb=$bundle/$bundle_pin"
+          for v in "$project" "$package" "$server" "$server_pkg" "$bundle" "$bundle_pin"; do
             [ "$v" = "$tag" ] || { echo "::error::version $v doesn't match tag v$tag"; exit 1; }
           done
 
@@ -86,24 +84,6 @@ jobs:
           unzip -p dist/*.whl '*.dist-info/METADATA' | grep -q "mcp-name: $name" \
             || { echo "::error::README is missing 'mcp-name: $name'"; exit 1; }
 
-      - run: uv publish --trusted-publishing always
-
-  old-name:
-    # apple-calendar-eventkit-mcp, the name before 0.5.0: an empty package that
-    # installs this version of applecal-mcp. Its own job, after applecal-mcp is
-    # up, so the old name never points at a missing version, and so a problem
-    # here doesn't hold back the registry or the desktop extension.
-    name: Publish the old PyPI name
-    needs: pypi
-    runs-on: ubuntu-latest
-    environment: pypi
-    permissions:
-      contents: read
-      id-token: write # PyPI trusted publishing
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
-      - run: uv build legacy/apple-calendar-eventkit-mcp --out-dir dist
       - run: uv publish --trusted-publishing always
 
   registry:
