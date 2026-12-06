@@ -440,6 +440,10 @@ A config that still runs `apple-calendar-eventkit-mcp` no longer starts; switch 
 - **Reminders are macOS only.** Repeating reminders are shown but their rules can't be edited, and subtasks, tags, locations and early alerts aren't covered.
 - **Remote connector is self-hosted.** Each person runs their own copy (a free Cloudflare Worker or a server). A shared, multi-user service listed in Claude's connector directory would need encrypted per-user credential storage and Anthropic's review.
 
+## Changes and security
+
+What changed in each release is in [CHANGELOG.md](CHANGELOG.md). To report a security problem, see [SECURITY.md](SECURITY.md).
+
 ## License
 
 MIT © Oğuz Kağan Göçmez
