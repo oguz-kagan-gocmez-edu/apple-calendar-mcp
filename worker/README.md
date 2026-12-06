@@ -1,6 +1,6 @@
 # applecal-mcp on Cloudflare Workers
 
-The remote connector as a Cloudflare Worker, so it can run on the free plan with no server. It is a TypeScript port of the Python service layer and CalDAV backend: the same fourteen tools, names, descriptions and output shapes. Setup steps are in the [main README](../README.md#free-on-cloudflare-workers-recommended).
+The remote connector as a Cloudflare Worker, so it can run on the free plan with no server. It is a TypeScript port of the Python service layer and CalDAV backend: the same fourteen tools, names, descriptions and output shapes. Setup steps are in the [remote connector guide](../docs/remote-connector.md#free-on-cloudflare-workers-recommended).
 
 ## Layout
 
