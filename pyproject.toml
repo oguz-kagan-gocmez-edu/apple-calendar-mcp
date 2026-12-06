@@ -93,8 +93,16 @@ ignore = ["RUF001", "RUF002", "RUF003"]  # allow non-ASCII (Turkish) text
 [tool.mypy]
 python_version = "3.11"
 strict = true
-exclude = ["src/apple_calendar_mcp/eventkit_store.py"]  # PyObjC has no type stubs
 plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+# PyObjC ships no type information (and isn't installed off macOS): its
+# objects are Any, and eventkit_store.py converts them to typed models.
+module = ["EventKit", "Foundation", "AppKit", "objc"]
+ignore_missing_imports = true
+
+[tool.coverage.report]
+fail_under = 90
 
 [[tool.mypy.overrides]]
 module = ["recurring_ical_events"]
