@@ -30,7 +30,12 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy src
-      - run: uv run pytest --cov=apple_calendar_mcp --cov-report=term-missing
+      # The coverage floor (pyproject.toml) applies where the whole suite runs.
+      # Radicale doesn't start on the macOS runners, so the CalDAV tests skip
+      # there and coverage is lower; Ubuntu runs them.
+      - run: >-
+          uv run pytest --cov=apple_calendar_mcp --cov-report=term-missing
+          ${{ runner.os == 'macOS' && '--cov-fail-under=0' || '' }}
       # On macOS, import the real PyObjC bindings: catches renamed EventKit
       # symbols. We never call EventKit here; CI runners have no GUI session
       # to show the permission prompt.
