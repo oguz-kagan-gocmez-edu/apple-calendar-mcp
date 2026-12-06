@@ -277,7 +277,7 @@ class EventKitStore:
                 until = self._py(end.endDate()).date()
         try:
             return Recurrence(
-                frequency=frequency,  # type: ignore[arg-type]
+                frequency=frequency,
                 interval=max(int(rule.interval()), 1),
                 days_of_week=days if frequency == "weekly" else None,
                 count=count,
@@ -285,7 +285,7 @@ class EventKitStore:
             )
         except ValueError:
             log.debug("recurrence rule outside supported subset: %s", rule)
-            return Recurrence(frequency=frequency, interval=max(int(rule.interval()), 1))  # type: ignore[arg-type]
+            return Recurrence(frequency=frequency, interval=max(int(rule.interval()), 1))
 
     def _to_event(self, ev: Any) -> Event:
         start = self._py(ev.startDate())
