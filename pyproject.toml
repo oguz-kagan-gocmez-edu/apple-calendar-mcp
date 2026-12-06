@@ -4,18 +4,34 @@ build-backend = "hatchling.build"
 
 [project]
 name = "applecal-mcp"
-version = "0.5.1"
+version = "0.5.2"
 description = "MCP server that lets Claude read and manage Apple Calendar and Reminders on macOS via EventKit"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Oğuz Kağan Göçmez" }]
 requires-python = ">=3.11"
-keywords = ["mcp", "model-context-protocol", "claude", "apple-calendar", "eventkit", "macos"]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "apple-calendar",
+    "eventkit",
+    "macos",
+    "reminders",
+    "icloud",
+    "caldav",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
     "Operating System :: MacOS",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Office/Business :: Scheduling",
 ]
 dependencies = [
@@ -24,9 +40,16 @@ dependencies = [
     "pyobjc-framework-EventKit>=10.3; sys_platform == 'darwin'",
 ]
 
+[project.urls]
+Homepage = "https://github.com/oguz-kagan-gocmez-edu/applecal-mcp"
+Documentation = "https://github.com/oguz-kagan-gocmez-edu/applecal-mcp#readme"
+Source = "https://github.com/oguz-kagan-gocmez-edu/applecal-mcp"
+Issues = "https://github.com/oguz-kagan-gocmez-edu/applecal-mcp/issues"
+Releases = "https://github.com/oguz-kagan-gocmez-edu/applecal-mcp/releases"
+
 [project.scripts]
 applecal-mcp = "apple_calendar_mcp.cli:main"
-# The command's name before 0.5.1, kept so existing configs keep working.
+# The command's name before 0.5.0, kept so existing configs keep working.
 apple-calendar-mcp = "apple_calendar_mcp.cli:main"
 
 [project.optional-dependencies]

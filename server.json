@@ -8,13 +8,13 @@
     "source": "github"
   },
   "websiteUrl": "https://github.com/oguz-kagan-gocmez-edu/applecal-mcp#readme",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "applecal-mcp",
-      "version": "0.5.1",
+      "version": "0.5.2",
       "transport": {
         "type": "stdio"
       }
