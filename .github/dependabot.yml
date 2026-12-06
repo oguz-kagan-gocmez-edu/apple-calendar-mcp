@@ -1,0 +1,28 @@
+# Weekly update PRs for the Actions used in the workflows (pinned to commits),
+# the Python lockfile and the Worker's npm packages. Minor and patch updates
+# come grouped in one PR per ecosystem.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        update-types: [minor, patch]
+
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      python:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /worker
+    schedule:
+      interval: weekly
+    groups:
+      worker:
+        update-types: [minor, patch]
