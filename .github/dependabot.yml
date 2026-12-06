@@ -26,3 +26,8 @@ updates:
     groups:
       worker:
         update-types: [minor, patch]
+    ignore:
+      # typescript-eslint doesn't support TypeScript 7 yet (its peer range
+      # stops at 6), so npm can't install the tree. Drop this once it does.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
